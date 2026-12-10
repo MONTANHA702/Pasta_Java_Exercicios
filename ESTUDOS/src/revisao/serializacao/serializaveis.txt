@@ -1,0 +1,33 @@
+SERIALIZABLE
+
+1. Serializar é deixar uma classe pronta para ser transferida, transformando-a em bits
+2. Para uma classe ser serializável ela deve implementar a interface Serializable
+3. Todas as variáveis dessa classe também devem ser serializáveis.
+
+OBJECTOUTPUTSTREAM/OBJECTINPUTSTREAM
+
+4. Para escrever (criar) um arquivo serializado usamos o ObjectOutputStream.
+5. Para ler um arquivo serializado usamos o ObjectInputStream.
+
+TRANSIENT
+6. Se acaso não quiser serializar uma variável de uma classe seerializável,
+por várias razões (informação sensível por ex) utiliza-se a palavra reservada "transient" antes do tipo.
+
+SerialVersionUID
+
+7. Quando se serializa uma classe, se nada for especificado, é dado um número da versão: serialVersionUID.
+8. Esse número muda ao se fazer qualquer alteração na classe original o que causa um erro ao tentar desserializar o arquivo.
+9. Para evitar essa situação crie a seguinte linha de códico:
+        @Serial
+        private static final long serialVersionUID = 1;
+10. Dessa forma o número de versão não muda.
+
+BOAS PRÁTICAS
+
+11. Sempre usar o serialVersionUID;
+12. Para não esquecer configure no Intellij:
+Preferences > Editor > Inspections > JVM languages > Seriarizable class without serialVersionUID.
+13. Nem toda classe deve implementar Serializable porque isso engessa a modificação quando passa a outros devs.
+
+
+
